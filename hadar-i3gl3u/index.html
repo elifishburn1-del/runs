@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex, nofollow">
-<title>Hadar — this week</title>
+<title>הדר — השבוע</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317558A'/%3E%3Cpath d='M9 22c3-1 4.5-3.5 6-7 1-2.3 2.6-3.6 4.6-3.6' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='21.5' cy='9.5' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -185,94 +185,104 @@
   .week{display:flex;flex-direction:column;gap:clamp(10px,2.4vw,15px);flex:1}
   .week[hidden]{display:none}
 </style>
+<style>
+  /* --- Hebrew / right-to-left --- */
+  body{font-family:system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+  .run{padding-left:clamp(14px,3.6vw,19px);padding-right:clamp(54px,14vw,68px)}
+  .num{left:auto;right:clamp(14px,3.8vw,20px)}
+  .dates,.rel,.l .k{letter-spacing:.02em;text-transform:none}
+  .l .k{font-size:clamp(11px,2.9vw,12px)}
+  .name{letter-spacing:0;font-weight:400}
+  .arrow{direction:ltr;unicode-bidi:isolate}
+</style>
 </head>
 <body>
 <div class="sheet">
 
   <header>
-    <h1 class="name">Hadar</h1>
+    <h1 class="name">הדר</h1>
     <nav class="weeknav">
-      <button class="arrow" id="prev" type="button" aria-label="Previous week">&lsaquo;</button>
+      <button class="arrow" id="prev" type="button" aria-label="השבוע הקודם">&rsaquo;</button>
       <div class="navlabel">
-        <p class="dates" id="navdates">20 &ndash; 26 December</p>
-        <p class="rel" id="navrel">This week</p>
+        <p class="dates" id="navdates">20 &ndash; 26 בדצמבר</p>
+        <p class="rel" id="navrel">השבוע</p>
       </div>
-      <button class="arrow" id="next" type="button" aria-label="Next week">&rsaquo;</button>
+      <button class="arrow" id="next" type="button" aria-label="השבוע הבא">&lsaquo;</button>
     </nav>
-    <p class="goal">Goal 1: Jerusalem 5K, 19 March &middot; Goal 2: 10K</p>
+    <p class="goal">מטרה 1: 5 ק״מ במרתון ירושלים, 19 במרץ &middot; מטרה 2: 10 ק״מ</p>
   </header>
 
-  <section class="week" hidden data-start="2026-12-20" data-end="2026-12-26" data-dates="20 – 26 December">
+  <section class="week" hidden data-start="2026-12-20" data-end="2026-12-26" data-dates="20 – 26 בדצמבר">
     <div class="pills">
-      <span class="pill muted">Effort: <b>by feel</b> <i>(until the first 5K)</i></span>
-      <span class="pill muted">Jogs: <b>slow enough to talk</b></span>
-      <span class="pill muted">Walks: <b>brisk, not a stroll!</b></span>
+      <span class="pill muted">מאמץ: <b>לפי תחושה</b> <i>(עד ה-5 ק״מ הראשון)</i></span>
+      <span class="pill muted">ריצה: <b>איטית מספיק כדי לדבר</b></span>
+      <span class="pill muted">הליכה: <b>מהירה</b></span>
     </div>
 
     <div class="runs">
       <article class="run">
         <span class="num">01</span>
-        <div class="top"><span class="kind">Jog / walk</span><span class="day">Sun</span></div>
+        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">ראשון</span></div>
         <div class="lines">
-          <div class="l"><span class="k">Warm up</span><span class="v">5 min brisk walk</span></div>
-          <div class="l"><span class="k">Main</span><span class="v"><b>6 &times; (45 sec jog, 2 min walk)</b></span></div>
-          <div class="l"><span class="k">Cool down</span><span class="v">5 min walk</span></div>
+          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l"><span class="k">עיקר האימון</span><span class="v"><b>6 &times; (45 שניות ריצה, 2 דקות הליכה)</b></span></div>
+          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
       <article class="run">
         <span class="num">02</span>
-        <div class="top"><span class="kind">Jog / walk</span><span class="day">Tue</span></div>
+        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">שלישי</span></div>
         <div class="lines">
-          <div class="l"><span class="k">Warm up</span><span class="v">5 min brisk walk</span></div>
-          <div class="l"><span class="k">Main</span><span class="v"><b>9 &times; (45 sec jog, 2 min walk)</b></span></div>
-          <div class="l"><span class="k">Cool down</span><span class="v">5 min walk</span></div>
+          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l"><span class="k">עיקר האימון</span><span class="v"><b>9 &times; (45 שניות ריצה, 2 דקות הליכה)</b></span></div>
+          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
       <article class="run">
         <span class="num">03</span>
-        <div class="top"><span class="kind">Longer jog</span><span class="day">Thu</span></div>
+        <div class="top"><span class="kind">ריצה ארוכה יותר</span><span class="day">חמישי</span></div>
         <div class="lines">
-          <div class="l"><span class="k">Warm up</span><span class="v">5 min brisk walk</span></div>
-          <div class="l"><span class="k">Main</span><div class="seq"><div>3 min jog, 1 min walk</div><div><b>5 &times; (45 sec jog, 2 min walk)</b></div></div></div>
-          <div class="l"><span class="k">Cool down</span><span class="v">5 min walk</span></div>
+          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l"><span class="k">עיקר האימון</span><div class="seq"><div>3 דקות ריצה, דקה הליכה</div><div><b>5 &times; (45 שניות ריצה, 2 דקות הליכה)</b></div></div></div>
+          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="week" hidden data-start="2026-12-27" data-end="2027-01-02" data-dates="27 December – 2 January">
+  <section class="week" hidden data-start="2026-12-27" data-end="2027-01-02" data-dates="27 בדצמבר – 2 בינואר">
     <div class="pills">
-      <span class="pill muted">Effort: <b>by feel</b> <i>(until the first 5K)</i></span>
-      <span class="pill muted">Jogs: <b>slow enough to talk</b></span>
-      <span class="pill muted">Walks: <b>brisk, not a stroll!</b></span>
+      <span class="pill muted">מאמץ: <b>לפי תחושה</b> <i>(עד ה-5 ק״מ הראשון)</i></span>
+      <span class="pill muted">ריצה: <b>איטית מספיק כדי לדבר</b></span>
+      <span class="pill muted">הליכה: <b>מהירה</b></span>
     </div>
 
     <div class="runs">
       <article class="run">
         <span class="num">01</span>
-        <div class="top"><span class="kind">Jog / walk</span><span class="day">Sun</span></div>
+        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">ראשון</span></div>
         <div class="lines">
-          <div class="l"><span class="k">Warm up</span><span class="v">5 min brisk walk</span></div>
-          <div class="l"><span class="k">Main</span><span class="v"><b>7 &times; (1 min jog, 2 min walk)</b></span></div>
-          <div class="l"><span class="k">Cool down</span><span class="v">5 min walk</span></div>
+          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l"><span class="k">עיקר האימון</span><span class="v"><b>7 &times; (דקה ריצה, 2 דקות הליכה)</b></span></div>
+          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
       <article class="run">
         <span class="num">02</span>
-        <div class="top"><span class="kind">Jog / walk</span><span class="day">Tue</span></div>
+        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">שלישי</span></div>
         <div class="lines">
-          <div class="l"><span class="k">Warm up</span><span class="v">5 min brisk walk</span></div>
-          <div class="l"><span class="k">Main</span><span class="v"><b>10 &times; (1 min jog, 2 min walk)</b></span></div>
-          <div class="l"><span class="k">Cool down</span><span class="v">5 min walk</span></div>
+          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l"><span class="k">עיקר האימון</span><span class="v"><b>10 &times; (דקה ריצה, 2 דקות הליכה)</b></span></div>
+          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
       <article class="run">
         <span class="num">03</span>
-        <div class="top"><span class="kind">Longer jog</span><span class="day">Thu</span></div>
+        <div class="top"><span class="kind">ריצה ארוכה יותר</span><span class="day">חמישי</span></div>
         <div class="lines">
-          <div class="l"><span class="k">Warm up</span><span class="v">5 min brisk walk</span></div>
-          <div class="l"><span class="k">Main</span><div class="seq"><div>5 min jog, 1 min walk</div><div><b>5 &times; (1 min jog, 2 min walk)</b></div></div></div>
-          <div class="l"><span class="k">Cool down</span><span class="v">5 min walk</span></div>
+          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l"><span class="k">עיקר האימון</span><div class="seq"><div>5 דקות ריצה, דקה הליכה</div><div><b>5 &times; (דקה ריצה, 2 דקות הליכה)</b></div></div></div>
+          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
     </div>
@@ -283,14 +293,11 @@
   var weeks = [].slice.call(document.querySelectorAll('.week'));
   if (!weeks.length) return;
 
-  // today as a local YYYY-MM-DD string (ISO date strings compare correctly as text)
   var t = new Date();
   var today = t.getFullYear() + '-' +
               ('0' + (t.getMonth() + 1)).slice(-2) + '-' +
               ('0' + t.getDate()).slice(-2);
 
-  // pick the week containing today; past the last loaded week, hold on it;
-  // before the first, show the first
   var CURRENT = 0;
   for (var k = 0; k < weeks.length; k++){
     var s = weeks[k].getAttribute('data-start'),
@@ -306,11 +313,13 @@
       rEl  = document.getElementById('navrel');
 
   function relLabel(off){
-    if (off === 0)  return 'This week';
-    if (off === 1)  return 'Next week';
-    if (off === -1) return 'Last week';
-    if (off < 0)    return (-off) + ' weeks ago';
-    return 'In ' + off + ' weeks';
+    if (off === 0)  return 'השבוע';
+    if (off === 1)  return 'שבוע הבא';
+    if (off === -1) return 'שבוע שעבר';
+    if (off === -2) return 'לפני שבועיים';
+    if (off === 2)  return 'בעוד שבועיים';
+    if (off < 0)    return 'לפני ' + (-off) + ' שבועות';
+    return 'בעוד ' + off + ' שבועות';
   }
 
   function show(n){
@@ -326,8 +335,8 @@
   prev.addEventListener('click', function(){ show(i - 1); });
   next.addEventListener('click', function(){ show(i + 1); });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowLeft')  show(i - 1);
-    if (e.key === 'ArrowRight') show(i + 1);
+    if (e.key === 'ArrowRight') show(i - 1);
+    if (e.key === 'ArrowLeft')  show(i + 1);
   });
 
   var x0 = null;
@@ -335,7 +344,7 @@
   document.addEventListener('touchend', function(e){
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    if (Math.abs(dx) > 50) show(dx > 0 ? i + 1 : i - 1);
   }, {passive:true});
 
   show(CURRENT);

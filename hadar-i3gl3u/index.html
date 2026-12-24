@@ -374,5 +374,142 @@
   show(CURRENT);
 })();
 </script>
+<script>window.CARD_TAPS = {url:'https://script.google.com/macros/s/AKfycbyX23YpV9e-BpIkw_CFyXIeNa6HENvbPgU1ajc3mminpVsT1g2SA69KFy5Nnr6dUiEr/exec', code:'i3gl3u'};</script>
+<script>
+/* Done button. Needs window.CARD_TAPS = {url, code}. With no url the card shows no buttons.
+   - this week's and last week's runs get a button; a run Eli has already marked keeps Eli's mark
+   - every tap is kept on the phone first, then sent, and re-sent until the sheet confirms it */
+(function(){
+  var T = window.CARD_TAPS;
+  if (!T || !T.url || !T.code || !window.fetch) return;
+
+  var he = document.documentElement.lang === 'he';
+  var TXT = he ? {
+    done:'בוצע', on:'סומן כבוצע. לחיצה נוספת מבטלת.', off:'הסימון בוטל.', sent:'נשלח.',
+    wait:'עוד לא נשלח. הסימון שמור בטלפון ויישלח כשהדף יהיה פתוח ויש קליטה.',
+    lost:'לא נשמר. צריך ללחוץ שוב כשיש קליטה.'
+  } : {
+    done:'Done', on:'Marked done. Tap again to undo.', off:'No longer marked done.', sent:'Sent.',
+    wait:'Not sent yet. It\u2019s saved on this phone and will send when this page is open and you have signal.',
+    lost:'Not saved. Please tap again when you have signal.'
+  };
+
+  // ---- what this phone remembers: {'2026-12-27/1': {on, at, sent}}
+  var KEY = 'card-taps:' + T.code, state = {}, kept = true;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function keep(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); kept = true; } catch (e) { kept = false; }
+  }
+
+  var runs = {}, busy = {}, failed = {}, timer = null, tries = 0;
+
+  // ---- message at the bottom of the screen
+  var msg = document.createElement('div'), hide = null;
+  msg.className = 'tapmsg'; msg.hidden = true; msg.setAttribute('role', 'status');
+  document.body.appendChild(msg);
+  function say(text, warn){
+    clearTimeout(hide);
+    msg.textContent = text; msg.className = 'tapmsg' + (warn ? ' warn' : ''); msg.hidden = false;
+    document.body.classList.toggle('tap-warn', !!warn);
+    if (!warn) hide = setTimeout(function(){ msg.hidden = true; }, 3500);
+  }
+  msg.addEventListener('click', function(){ msg.hidden = true; });
+  function anyFailed(){ return Object.keys(failed).length > 0; }
+
+  // ---- buttons
+  function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function setup(){
+    var now = new Date(), today = iso(now),
+        weekAgo = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7));
+    [].forEach.call(document.querySelectorAll('.week'), function(w){
+      var start = w.getAttribute('data-start');
+      if (start > today || w.getAttribute('data-end') < weekAgo) return;
+      [].forEach.call(w.querySelectorAll('.run'), function(run, n){
+        var key = start + '/' + (n + 1);
+        if (runs[key] || /\b(done|partial|missed)\b/.test(run.className)) return;
+        var day = run.querySelector('.day').textContent, kind = run.querySelector('.kind').textContent;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'tap';
+        b.setAttribute('aria-label', TXT.done + ': ' + kind + ', ' + day);
+        b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M5.2 10.4l3.2 3.2 6.4-6.8"/></svg><span>' + TXT.done + '</span>';
+        b.addEventListener('click', function(){ tap(key); });
+        run.querySelector('.top').appendChild(b);
+        runs[key] = {run:run, b:b, label:day + ' \u00b7 ' + kind};
+        draw(key);
+      });
+    });
+  }
+  function draw(key){
+    var r = runs[key]; if (!r) return;
+    var on = !!(state[key] && state[key].on);
+    r.run.classList.toggle('done', on);
+    r.b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    r.b.classList.toggle('wait', !!failed[key]);
+  }
+
+  // ---- tap, send, retry
+  function tap(key){
+    var was = state[key] || {on:false, at:0};
+    state[key] = {on:!was.on, at:Math.max(Date.now(), was.at + 1), label:runs[key].label, sent:false};
+    keep(); draw(key);
+    if (!anyFailed()) say(state[key].on ? TXT.on : TXT.off);
+    send(key);
+  }
+  function call(url, opt){
+    var stop = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function(){ if (stop) stop.abort(); }, T.timeout || 20000);
+    if (stop) opt.signal = stop.signal;
+    return fetch(url, opt).then(function(r){ return r.json(); }).then(function(j){
+      clearTimeout(t);
+      if (!j || j.ok !== true) throw new Error('not saved');
+      return j;
+    }, function(e){ clearTimeout(t); throw e; });
+  }
+  function send(key){
+    var s = state[key], id = key.split('/');
+    if (!s || s.sent || busy[key]) return;
+    busy[key] = true;
+    var at = s.at;
+    // a plain string body, so the browser asks no permission first (Apps Script can't answer that)
+    call(T.url, {method:'POST', keepalive:true, body:JSON.stringify(
+      {code:T.code, week:id[0], run:Number(id[1]), label:s.label, on:s.on, at:at})
+    }).then(function(j){
+      busy[key] = false;
+      if (state[key].at !== at) return send(key);           // tapped again meanwhile
+      state[key] = {on:j.on, at:j.at, sent:true}; keep();
+      var had = anyFailed();
+      delete failed[key]; draw(key);
+      if (had && !anyFailed()) { tries = 0; say(TXT.sent); }
+    }, function(){
+      busy[key] = false;
+      failed[key] = true; draw(key);
+      say(kept ? TXT.wait : TXT.lost, true);
+      clearTimeout(timer);
+      timer = setTimeout(sendAll, Math.min(5000 * Math.pow(2, tries++), 300000));
+    });
+  }
+  function sendAll(){ Object.keys(state).forEach(send); }
+
+  // ---- ticks already in the sheet (another phone, or a browser that cleared its memory)
+  function load(){
+    call(T.url + (T.url.indexOf('?') < 0 ? '?' : '&') + 'code=' + encodeURIComponent(T.code), {cache:'no-store'})
+      .then(function(j){
+        Object.keys(j.runs).forEach(function(key){
+          var mine = state[key], theirs = j.runs[key];
+          if (!mine || theirs.at > mine.at) {
+            state[key] = {on:theirs.on, at:theirs.at, sent:true};
+            delete failed[key]; draw(key);
+          }
+        });
+        keep();
+      }).catch(function(){});                                // the phone's own memory is already on screen
+  }
+  function wake(){ setup(); load(); sendAll(); }
+
+  wake();
+  window.addEventListener('online', wake);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) wake(); });
+})();
+</script>
 </body>
 </html>

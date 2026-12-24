@@ -223,6 +223,23 @@
     :is(.one,.grey).light .run .day,:is(.one,.grey).light .run:is(.done,.missed,.partial) .day,.one .tap[aria-pressed="false"],.grey .tap[aria-pressed="false"]{background:rgba(255,255,255,.1)}
   }
   .light.f-cal .run.run .day.day{background:none}
+
+  /* the button as a circle outside the box, on the reading side */
+  .run:has(.tap){margin-inline-start:54px;padding-inline:14px}
+  .run:has(.tap) .top{min-height:30px}
+  .run:has(.tap) .l[data-part="main"] :is(.v,.seq div){font-size:min(18px,4.55vw)} .run:has(.tap) .v b{font-size:1em}
+  .tap.tap{position:absolute;inset-inline-start:-59px;width:54px;height:auto;margin:0;padding:0;gap:4px;flex-direction:column;
+    background:none!important;border:0;font-size:12.5px;color:var(--t)}
+  .tap.tap svg{width:36px;height:36px}
+  .tap.tap circle{fill:var(--c);stroke-width:1.1;opacity:1!important}
+  .tap.tap path{stroke-width:1.7}
+  .tap.tap[aria-pressed="true"]{color:var(--good)}
+  .tap.tap[aria-pressed="true"] circle{fill:var(--good);stroke:var(--good)}
+  .tap.tap[aria-pressed="true"] path{stroke:var(--on-good)}
+  .tap.tap.wait{color:var(--warn)}
+  .tap.tap.wait circle{fill:var(--warn);stroke:var(--warn)}
+  .tap.tap{top:50%;transform:translateY(-50%)}
+  .tap.tap:active{transform:translateY(-50%) scale(.96)}
 </style>
 </head>
 <body class="light runs-first types open one f-big stats-top">

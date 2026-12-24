@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F5FAFD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#08192A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121419" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex, nofollow">
@@ -12,204 +12,227 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317558A'/%3E%3Cpath d='M9 22c3-1 4.5-3.5 6-7 1-2.3 2.6-3.6 4.6-3.6' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='21.5' cy='9.5' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root{
-    --ground:#F5FAFD;
-    --ink:#0E3053;
-    --ink-soft:#3B5F85;
-    --ink-faint:#5E82A6;
-    --accent:#17558A;
-    --pill:#FFFFFF;
-    --pill-line:#9FC2DF;
-    --pill-muted:#E6EBF0;
-    --pill-muted-line:#C9D3DC;
-    --boxA:#CCE1F4;
-    --boxB:#E4EFFA;
-    --edge:rgba(14,48,83,.14);
-    --badge:#FFFFFF;
-    --good-bg:#D8EFD8;
-    --good-edge:#8FCDA6;
-    --good-ink:#146C3B;
-    --warn-bg:#FFF2CC;
-    --warn-edge:#E4C97A;
-    --warn-ink:#8A6D1D;
-    --miss-bg:#FCDDDD;
-    --miss-edge:#D89A9A;
-    --miss-ink:#9A3B3B;
+    --hero:#134A7C; --hero-ink:#FFFFFF; --hero-soft:#C5DCF0; --hero-line:rgba(255,255,255,.18); --hero-chip:rgba(255,255,255,.13);
+    --ground:#EDF4FA; --card:#FFFFFF; --ink:#10304F; --soft:#486380; --accent:#17558A; --chip:#E3EEF8; --line:#C3D6E7;
+    --shadow:0 1px 2px rgba(14,48,83,.05),0 5px 16px rgba(14,48,83,.07);
+    --good:#1A7A46; --good-card:#E7F5EA; --good-line:#BFE3C9;
+    --warn:#80600F; --warn-card:#FFF6DA; --warn-line:#EBD48F;
+    --miss:#9A3B3B; --miss-card:#FCEBEB; --miss-line:#EFC4C4;
+    --on-good:#FFFFFF;
   }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-      --ground:#08192A;
-      --ink:#E2EDF8;
-      --ink-soft:#A9C3DC;
-      --ink-faint:#7C9BBA;
-      --accent:#7DB8E8;
-      --pill:#10293F;
-      --pill-line:#2F5978;
-      --pill-muted:#1B2735;
-      --pill-muted-line:#33414F;
-        --boxA:#173A57;
-      --boxB:#102B41;
-      --edge:rgba(226,237,248,.12);
-      --badge:#0A2033;
-      --good-bg:#123424;
-      --good-edge:#2F6B48;
-      --good-ink:#7EE3A8;
-      --warn-bg:#3A2F16;
-      --warn-edge:#6E5A2A;
-      --warn-ink:#E6C97A;
-      --miss-bg:#3A1E1E;
-      --miss-edge:#6E3B3B;
-      --miss-ink:#E9A8A8;
-    }
-  }
-  :root[data-theme="dark"]{
-    --ground:#08192A;
-    --ink:#E2EDF8;
-    --ink-soft:#A9C3DC;
-    --ink-faint:#7C9BBA;
-    --accent:#7DB8E8;
-    --pill:#10293F;
-    --pill-line:#2F5978;
-    --pill-muted:#1B2735;
-    --pill-muted-line:#33414F;
-    --boxA:#173A57;
-    --boxB:#102B41;
-    --edge:rgba(226,237,248,.12);
-    --badge:#0A2033;
-    --good-bg:#123424;
-    --good-edge:#2F6B48;
-    --good-ink:#7EE3A8;
-    --warn-bg:#3A2F16;
-    --warn-edge:#6E5A2A;
-    --warn-ink:#E6C97A;
-    --miss-bg:#3A1E1E;
-    --miss-edge:#6E3B3B;
-    --miss-ink:#E9A8A8;
-  }
-
+  @media (prefers-color-scheme:dark){:root{
+    --hero:#123B60; --hero-ink:#F1F7FC; --hero-soft:#A9C8E4;
+    --ground:#071624; --card:#10293F; --ink:#E4EEF8; --soft:#93AFC9; --accent:#8CC2EE; --chip:#1B3B57; --line:#35597A;
+    --shadow:none;
+    --good:#6FD79B; --good-card:#10331F; --good-line:#24593A;
+    --warn:#E6C97A; --warn-card:#372D15; --warn-line:#6E5A2A;
+    --miss:#EBAAAA; --miss-card:#381D1D; --miss-line:#6E3B3B;
+    --on-good:#0A2415;
+  }}
   *{box-sizing:border-box}
   html,body{height:100%}
-  body{
-    margin:0;background:var(--ground);color:var(--ink);
-    font:400 clamp(14px,3.6vw,17px)/1.45 "Avenir Next",Avenir,Futura,"Century Gothic","Segoe UI",system-ui,sans-serif;
-    -webkit-text-size-adjust:100%;
-  }
-  .sheet{
-    max-width:520px;margin:0 auto;min-height:100%;
-    padding:clamp(16px,4.5vw,28px) clamp(14px,4vw,22px) clamp(18px,4vw,26px);
-    display:flex;flex-direction:column;gap:clamp(10px,2.4vw,15px);
-  }
+  body{margin:0;background:var(--ground);color:var(--ink);-webkit-text-size-adjust:100%;
+    font:400 15px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+  :lang(he) body{font-family:system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+  p,h1{margin:0}
+  .sheet{max-width:520px;margin:0 auto;min-height:100%;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 
-  .name{
-    margin:0;font-weight:300;letter-spacing:-.015em;line-height:.95;
-    font-size:clamp(44px,13vw,68px);color:var(--accent);
-  }
-  .dates{
-    margin:6px 0 0;font-size:clamp(11px,3vw,13px);
-    letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-faint);
-  }
-  .goal{
-    margin:3px 0 0;font-size:clamp(13px,3.4vw,15px);font-weight:500;color:var(--ink-soft);
-  }
+  /* --- blue header: name, week, goals, best times --- */
+  header,.pills{background:var(--hero);color:var(--hero-ink);padding-inline:18px}
+  header{padding-top:calc(14px + env(safe-area-inset-top))}
+  .bar{display:flex;align-items:center;gap:10px}
+  .name{flex:1;font-size:40px;font-weight:500;line-height:1.1;letter-spacing:-.02em}
+  :lang(he) .name{letter-spacing:0;font-weight:600}
+  .arrow{width:44px;height:44px;border-radius:50%;border:0;background:var(--hero-chip);color:var(--hero-ink);
+    font:400 26px/1 system-ui,sans-serif;padding:0 0 4px;display:flex;align-items:center;justify-content:center;
+    direction:ltr;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .arrow:disabled{opacity:.35;cursor:default}
+  .when{display:flex;flex-wrap:wrap;gap:0 8px;font-size:15px;font-weight:600;margin-top:1px}
+  .when .rel{font-weight:500;color:var(--hero-soft)}
+  .goal{font-size:13.5px;line-height:1.42;color:var(--hero-soft);margin-top:7px}
+  .goal span{display:block}
 
-  .pills{display:flex;flex-wrap:wrap;gap:8px}
-  .pill{
-    background:var(--pill);border:1.5px solid var(--pill-line);border-radius:999px;
-    padding:8px 16px;font-size:clamp(12px,3.2vw,14px);line-height:1.25;color:var(--ink);
-  }
-  .pill b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
-  .pill.muted{background:var(--pill-muted);border-color:var(--pill-muted-line)}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;padding-block:11px 15px;border-radius:0 0 24px 24px;font-size:13px;line-height:1.3}
+  .prs{flex:1 0 100%;display:flex;border-block:1px solid var(--hero-line);padding-block:8px;margin-bottom:4px}
+  .pr{flex:1;display:flex;flex-direction:column;padding-inline-start:12px;border-inline-start:1px solid var(--hero-line)}
+  .pr:first-child{padding-inline-start:0;border:0}
+  .pr span,.pr small{font-size:12px;color:var(--hero-soft)}
+  .pr b{font-size:21px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+  .pill{background:var(--hero-chip);border-radius:9px;padding:5px 10px}
+  .pill b{font-weight:600}
+  .pill i{font-style:normal;color:var(--hero-soft)}
 
-  .runs{display:flex;flex-direction:column;gap:clamp(10px,2.6vw,15px);flex:1}
-  .run{
-    position:relative;border-radius:22px;padding:clamp(14px,3.6vw,19px);
-    padding-left:clamp(54px,14vw,68px);
-    background:var(--boxA);border:1px solid var(--edge);color:var(--ink);
-  }
-  .run:nth-child(even){background:var(--boxB)}
-  .num{
-    position:absolute;left:clamp(14px,3.8vw,20px);top:clamp(14px,3.6vw,19px);
-    font-size:clamp(20px,5.6vw,26px);font-weight:300;color:var(--accent);
-    font-variant-numeric:tabular-nums;opacity:.7;
-  }
-  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-  .kind{
-    font-size:clamp(20px,5.6vw,26px);font-weight:400;letter-spacing:-.01em;line-height:1;
-    color:var(--accent);
-  }
-  .day{
-    background:var(--badge);border-radius:999px;padding:6px 15px;
-    font-size:clamp(11px,3vw,13px);font-weight:600;letter-spacing:.03em;
-    white-space:nowrap;color:var(--accent);
-  }
-  .lines{display:flex;flex-direction:column;gap:5px}
-  .l{display:flex;gap:10px;align-items:baseline}
-  .l .k{
-    flex:0 0 clamp(66px,18vw,82px);font-size:clamp(10px,2.7vw,11px);
-    letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-faint);
-  }
-  .l .v{flex:1;font-size:clamp(13px,3.5vw,16px);color:var(--ink)}
-  .l .v b{font-weight:600}
-  .single{font-size:clamp(16px,4.4vw,19px);font-weight:500}
-  .soft{font-weight:400}
-  .seq{display:flex;flex-direction:column;gap:3px;flex:1}
-  .seq div{font-size:clamp(13px,3.5vw,16px);color:var(--ink)}
-  .seq b{font-weight:600}
-  .seq i{font-style:italic}
-
-  /* Last-week status. Sheet Status column drives these: Done -> .done (green),
-     Partial -> .partial (amber), Missed -> .missed (red). Blank status = leave
-     the run untouched (neutral) — an unlogged session is NOT a missed one. */
-  .run.done{background:var(--good-bg);border-color:var(--good-edge)}
-  .run.partial{background:var(--warn-bg);border-color:var(--warn-edge)}
-  .run.missed{background:var(--miss-bg);border-color:var(--miss-edge)}
-  .donenote{margin:9px 0 0;font-size:clamp(11px,3vw,13px);font-weight:700;letter-spacing:.02em;color:var(--good-ink)}
-  .donenote.partial{color:var(--warn-ink)}
-  .donenote.missed{color:var(--miss-ink)}
-  /* --- week navigation --- */
-  .weeknav{display:flex;align-items:center;gap:10px;margin:10px 0 0}
-  .navlabel{flex:1;text-align:center;min-width:0}
-  .weeknav .dates{margin:0}
-  .rel{
-    margin:2px 0 0;font-size:clamp(10px,2.7vw,12px);font-weight:700;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
-  }
-  .rel.off{color:var(--accent)}
-  .arrow{
-    flex:0 0 auto;width:40px;height:40px;border-radius:999px;
-    background:var(--pill);border:1.5px solid var(--pill-line);color:var(--accent);
-    font:400 24px/1 "Avenir Next",Avenir,system-ui,sans-serif;
-    display:flex;align-items:center;justify-content:center;padding:0 0 3px;
-    cursor:pointer;-webkit-tap-highlight-color:transparent;
-  }
-  .arrow:disabled{opacity:.25;cursor:default}
-  .week{display:flex;flex-direction:column;gap:clamp(10px,2.4vw,15px);flex:1}
+  /* --- runs --- */
   .week[hidden]{display:none}
-</style>
-<style>
-  /* --- Hebrew / right-to-left --- */
-  body{font-family:system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
-  .run{padding-left:clamp(14px,3.6vw,19px);padding-right:clamp(54px,14vw,68px)}
-  .num{left:auto;right:clamp(14px,3.8vw,20px)}
-  .dates,.rel,.l .k{letter-spacing:.02em;text-transform:none}
-  .l .k{font-size:clamp(11px,2.9vw,12px)}
-  .name{letter-spacing:0;font-weight:400}
-  .arrow{direction:ltr;unicode-bidi:isolate}
+  .runs{display:flex;flex-direction:column;gap:8px;padding:10px 14px 0}
+  .run{position:relative;background:var(--card);border:1px solid transparent;border-radius:18px;box-shadow:var(--shadow);padding:9px 16px 11px}
+  .top{display:flex;align-items:center;gap:9px;min-height:40px;margin-bottom:3px}
+  .kind{font-size:20px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+  .day{background:var(--chip);color:var(--accent);border-radius:7px;padding:3px 8px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .lines{display:flex;flex-direction:column;gap:3px}
+  .l{display:flex;gap:10px;align-items:baseline}
+  .l .k{flex:0 0 76px;font-size:13px;color:var(--soft);white-space:nowrap}
+  .l .v,.seq{flex:1;min-width:0;font-size:15px}
+  .l b{font-weight:600}
+  .single{font-size:16px}
+  .seq{display:flex;flex-direction:column;gap:2px}
+  .run.done{background:var(--good-card);border-color:var(--good-line);box-shadow:none}
+  .run.partial{background:var(--warn-card);border-color:var(--warn-line);box-shadow:none}
+  .run.missed{background:var(--miss-card);border-color:var(--miss-line);box-shadow:none}
+
+  /* --- Done button, and Eli's own mark in the same corner --- */
+  .tap,.donenote{margin-inline-start:auto;flex:none;font-family:inherit;font-size:14px;font-weight:600;line-height:1;white-space:nowrap}
+  .donenote{position:absolute;top:22px;inset-inline-end:18px;color:var(--good)}
+  .donenote.partial{color:var(--warn)} .donenote.missed{color:var(--miss)}
+  .tap{position:relative;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 9px;border-radius:19px;
+    background:transparent;border:1.5px solid var(--line);color:var(--accent);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .18s,color .18s,border-color .18s}
+  :lang(he) .tap{padding:0 9px 0 14px}
+  .tap::after{content:"";position:absolute;inset:-8px -10px}         /* easy to hit with a thumb */
+  .tap svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tap path{stroke-dasharray:14;stroke-dashoffset:14;stroke-width:2.4;transition:stroke-dashoffset .25s .05s}
+  .tap[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--on-good)}
+  .tap[aria-pressed="true"] path{stroke-dashoffset:0}
+  .tap[aria-pressed="true"] circle{opacity:0}
+  .tap.wait{background:var(--warn-card);border-color:var(--warn);color:var(--warn)}
+  .tap:active{transform:scale(.96)}
+  .tap:focus-visible,.arrow:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.tap,.tap path{transition:none}}
+
+  .tapmsg{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    width:max-content;max-width:min(calc(100vw - 28px),440px);background:var(--ink);color:var(--ground);
+    border-radius:14px;padding:11px 18px;font-size:14px;line-height:1.35;font-weight:500;text-align:center}
+  .tapmsg.warn{background:var(--warn-card);color:var(--ink);border:1px solid var(--warn-line);box-shadow:0 6px 24px rgba(14,48,83,.18)}
+  .tapmsg[hidden]{display:none}
+  .tap-warn .sheet{padding-bottom:100px}
+
+  /* --- lighter top (layouts a and b): blue only behind the name and week --- */
+  .light header{background:none;color:inherit;padding:0}
+  .light .bar{background:var(--hero);color:var(--hero-ink);border-radius:0 0 22px 22px;padding:calc(11px + env(safe-area-inset-top)) 18px 13px}
+  .light .who{flex:1;min-width:0}
+  .light .name{font-size:32px;line-height:1.12}
+  .light .when{font-size:14.5px;margin:0}
+  .light .pills{background:none;color:inherit;border-radius:0;padding:10px 18px 0}
+  .light .pill{background:var(--chip)}
+  .light .pill b{color:var(--accent)}
+  .light .pill i{color:var(--soft)}
+  .light .goal{color:var(--soft);margin:11px 18px 0}
+  .light .prs{border:0;padding:0}
+  .light .pr{border-color:var(--line)}
+  .light .pr:first-child{border:0}
+  .light .pr span,.light .pr small{color:var(--soft)}
+  .light .pr b{color:var(--accent)}
+  .light .prs + .pill{margin-top:3px}
+  /* layout b: runs first, best times and goals underneath */
+  .runs-first .runs + .prs{margin:16px 18px 0}
+  .runs-first .goal{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .runs-first .goal b{color:var(--ink);font-weight:600}
+
+  /* ================= palettes (added to a layout) ================= */
+  /* no block at the top: name straight on the background */
+  .open .bar{background:none;padding-bottom:3px}
+  .open .name{font-size:36px;font-weight:600}
+  .open .arrow{box-shadow:var(--shadow)}
+  .open .arrow:disabled{box-shadow:none}
+
+  /* 1. coral: warm white, charcoal, one coral accent */
+  .coral{--hero-ink:#232225;--hero-soft:#6F6A66;--hero-chip:#FFFFFF;--ground:#F6F3EF;--card:#FFFFFF;--ink:#232225;--soft:#645F5B;
+    --accent:#BE3F26;--chip:#FDE8E1;--line:#DDD6CE;--shadow:0 1px 2px rgba(60,40,25,.05),0 5px 16px rgba(60,40,25,.06);--good:#2B7A4B;--good-card:#E9F4EA;--good-line:#C3E0C8}
+  .coral .pill{background:#EDE8E1} .coral .pill b,.coral .pr b{color:var(--ink)}
+  .coral .tap[aria-pressed="false"]{color:var(--ink)}
+
+  /* 2. run colours: green, amber and red are kept for done, partial and missed, so no run type uses them */
+  .types{--hero-ink:#1E222B;--hero-soft:#656B78;--hero-chip:#F0F1F4;--ground:#FFFFFF;--card:#F0F1F4;--ink:#1E222B;--soft:#5C6371;
+    --accent:#1E222B;--chip:#F0F1F4;--line:rgba(30,34,43,.22);--shadow:none;--t:#1E222B;
+    --good:#176B3C;--good-card:#CDEBD3;--good-line:#9FD3AC;--warn:#7A5700;--warn-card:#FFE7B0;--warn-line:#EBC76B;--miss:#97302F;--miss-card:#FADAD8;--miss-line:#EBB0AD}
+  .types .run{background:var(--c,#F0F1F4)}
+  .types .kind,.types .day{color:var(--t)} .types .day{background:rgba(255,255,255,.72)} .types .l .k{color:var(--ink);opacity:.72}
+  .types .tap[aria-pressed="false"]{background:rgba(255,255,255,.72);border-color:transparent;color:var(--t)}
+  .types [data-type="long"]{--c:#D5E9FC;--t:#1C4F80} .types [data-type="fast"]{--c:#CDD0FB;--t:#35329A}
+  .types [data-type="hills"]{--c:#E6CDF6;--t:#652A86} .types [data-type="tempo"]{--c:#CDD0FB;--t:#35329A}
+  .types [data-type="easy"]{--c:#E1E6F0;--t:#434D5E} .types [data-type="test"]{--c:#CDD0FB;--t:#35329A}
+  .types .run.done{--t:var(--good)} .types .run.missed{--t:var(--miss)} .types .run.partial{--t:var(--warn)}
+
+  /* 3. forest: deep green, cream, a little gold */
+  .forest{--hero:#1F4838;--hero-ink:#FBF7EC;--hero-soft:#BFD3C4;--ground:#F6F1E6;--card:#FFFDF8;--ink:#1F2C26;--soft:#55625A;
+    --accent:#1F5A44;--chip:#F5E3B8;--line:#D8D0BD;--shadow:0 1px 2px rgba(50,45,20,.05),0 5px 16px rgba(50,45,20,.06);--good:#26704A;--good-card:#E4F0E1;--good-line:#BBDABD}
+  .forest .day{color:#664A0B} .forest .pill{background:#ECE5D3}
+
+  @media (prefers-color-scheme:dark){
+    .coral{--hero-ink:#F5F1EC;--hero-soft:#ABA49D;--hero-chip:#302D2D;--ground:#171616;--card:#252323;--ink:#F2EEEA;--soft:#ABA49D;--accent:#FF9A82;--chip:#4A2A22;--line:#4B4643;--shadow:none;--good:#7BD69D;--good-card:#1B3325;--good-line:#2F5A40}
+    .coral .pill{background:#302D2D}
+    .types{--hero-ink:#F1F2F5;--hero-soft:#A3A9B5;--hero-chip:#262932;--ground:#121419;--card:#262932;--ink:#F1F2F5;--soft:#A3A9B5;--accent:#F1F2F5;--chip:#262932;--line:rgba(255,255,255,.25);--good:#86E0A8;--good-card:#164A2B;--good-line:#2F7A4C;--warn:#FFD67A;--warn-card:#50390A;--warn-line:#80601F;--miss:#FFB3AE;--miss-card:#552523;--miss-line:#8A413D}
+    .types .day,.types .tap[aria-pressed="false"]{background:rgba(0,0,0,.28)}
+    .types [data-type="long"]{--c:#1D3A57;--t:#A5D2F8} .types [data-type="fast"]{--c:#2D2C66;--t:#C4C3FF} .types [data-type="hills"]{--c:#48245A;--t:#E4B5F8}
+    .types [data-type="tempo"]{--c:#2D2C66;--t:#C4C3FF} .types [data-type="easy"]{--c:#2B313C;--t:#C6D0E0} .types [data-type="test"]{--c:#2D2C66;--t:#C4C3FF}
+    .forest{--hero:#1D4334;--hero-ink:#FBF7EC;--hero-soft:#BFD3C4;--ground:#101914;--card:#1C2922;--ink:#F0EEE4;--soft:#A5B3A9;--accent:#93D1B0;--chip:#4A3D17;--line:#3F5146;--shadow:none;--good:#7BD69D;--good-card:#1B3B28;--good-line:#30613F}
+    .forest .day{color:#F2D58A} .forest .pill{background:#27362D}
+  }
+
+  /* ================= formats (body class f-cal / f-big / f-pic; none = boxes) ================= */
+  .date,.pic{display:none}
+  .light{--c:var(--card);--t:var(--accent)}
+  .light .run{--fill:var(--c);--edge:var(--t);background:var(--fill)}
+  .light .run.done{--fill:var(--good-card);--edge:var(--good)}
+  .light .run.partial{--fill:var(--warn-card);--edge:var(--warn)}
+  .light .run.missed{--fill:var(--miss-card);--edge:var(--miss)}
+  /* goals and best times on top instead of underneath */
+  .sheet{display:flex;flex-direction:column}
+  .week:not([hidden]){display:flex;flex-direction:column}
+  .stats-top .goal{order:1;border:0;padding:0;margin-top:8px} .stats-top .week{order:2}
+  .stats-top .runs + .prs{order:-1;margin-top:10px}
+  .stats-top .goal b{display:none}   /* right under the name it needs no heading */
+
+  /* calendar: date on the left, a coloured edge on each run */
+  .f-cal .run{background:none;border:0;box-shadow:none;isolation:isolate;padding:7px 14px 9px 74px}
+  :lang(he) .f-cal .run{padding:7px 74px 9px 14px}
+  .f-cal .run::before{content:"";position:absolute;z-index:-1;inset-block:0;inset-inline:58px 0;background:var(--fill);border-radius:10px;border-inline-start:5px solid var(--edge);box-shadow:var(--shadow)}
+  .f-cal .run.done::before,.f-cal .run.missed::before,.f-cal .run.partial::before{box-shadow:none}
+  .f-cal .run .day,.f-cal .date{position:absolute;inset-inline-start:0;width:52px;text-align:center;background:none;padding:0;color:var(--hero-soft)}
+  .light.f-cal .run .day{top:12px;font-size:12.5px;background:none;color:var(--soft)}
+  .f-cal .date{display:block;top:28px;font-size:21px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .f-cal .date.two{font-size:16px;top:31px}
+  .f-cal .top{margin-bottom:1px}
+  .f-cal .l .k{flex-basis:70px} .f-cal .kind{font-size:18.5px}
+  .f-cal .donenote{top:19px}
+
+  /* big session: the main set is the headline */
+  .f-big .kind{font-size:15px} .f-big .top{margin-bottom:0}
+  .f-big .l[data-part="main"]{order:-1;margin-bottom:3px}
+  .f-big .l[data-part="main"] .k{display:none}
+  .f-big .l[data-part="main"] .v,.f-big .l[data-part="main"] .seq div{font-size:19.5px;line-height:1.25}
+  .f-big .l:not([data-part="main"]) .v{font-size:13.5px}
+
+  /* session picture: warm-up, reps and cool-down as bars */
+  .f-pic .pic{display:flex;align-items:flex-end;gap:1.5px;height:24px;margin:1px 0 7px}
+  .f-pic .pic i{flex:1 1 0;min-width:1.5px;border-radius:2px;background:var(--edge);opacity:.38}
+  .f-pic .pic i.hard{opacity:1} .f-pic .pic i.mid{opacity:.72}
+
+  /* ================= calmer colours (on top of .types): every run looks the same, only results stand out ================= */
+  .one,.grey{--good-card:#DCEFE1;--good-line:#B5D8BF;--warn-card:#FBEFCF;--warn-line:#EAD59A;--miss-card:#F8E5E3;--miss-line:#E9C5C2}
+  .one .run[data-type]{--c:#EAF1F8;--t:#1F4A75}
+  .grey .run[data-type]{--c:#F3F4F6;--t:#1E222B}
+  :is(.one,.grey) .run.run.done{--t:var(--good)} :is(.one,.grey) .run.run.missed{--t:var(--miss)} :is(.one,.grey) .run.run.partial{--t:var(--warn)}
+  .one .day,.grey .day,.one .tap[aria-pressed="false"],.grey .tap[aria-pressed="false"]{background:#fff}
+  :is(.one,.grey).light .run:is(.done,.missed,.partial) .day{background:rgba(255,255,255,.72)}
+  @media (prefers-color-scheme:dark){
+    .one,.grey{--good-card:#1B3D2A;--good-line:#2F6344;--warn-card:#42341A;--warn-line:#6B5629;--miss-card:#472826;--miss-line:#75403C}
+    .one .run[data-type]{--c:#1E2D3E;--t:#A9CDF0}
+    .grey .run[data-type]{--c:#23262E;--t:#F1F2F5}
+    :is(.one,.grey) .run.run.done{--t:var(--good)} :is(.one,.grey) .run.run.missed{--t:var(--miss)} :is(.one,.grey) .run.run.partial{--t:var(--warn)}
+    :is(.one,.grey).light .run .day,:is(.one,.grey).light .run:is(.done,.missed,.partial) .day,.one .tap[aria-pressed="false"],.grey .tap[aria-pressed="false"]{background:rgba(255,255,255,.1)}
+  }
+  .light.f-cal .run.run .day.day{background:none}
 </style>
 </head>
-<body>
+<body class="light runs-first types open one f-big stats-top">
 <div class="sheet">
 
   <header>
-    <h1 class="name">הדר</h1>
-    <nav class="weeknav">
-      <button class="arrow" id="prev" type="button" aria-label="השבוע הקודם">&rsaquo;</button>
-      <div class="navlabel">
-        <p class="dates" id="navdates">20 &ndash; 26 בדצמבר</p>
-        <p class="rel" id="navrel">השבוע</p>
-      </div>
-      <button class="arrow" id="next" type="button" aria-label="השבוע הבא">&lsaquo;</button>
-    </nav>
-    <p class="goal">מטרה 1: 5 ק״מ במרתון ירושלים, 19 במרץ &middot; מטרה 2: 10 ק״מ</p>
+    <div class="bar">
+      <div class="who"><h1 class="name">הדר</h1><p class="when"><span id="navdates"></span><span class="rel" id="navrel"></span></p></div>
+      <button class="arrow" id="prev" type="button" aria-label="השבוע הקודם">&rsaquo;</button><button class="arrow" id="next" type="button" aria-label="השבוע הבא">&lsaquo;</button>
+    </div>
   </header>
 
   <section class="week" hidden data-start="2026-12-20" data-end="2026-12-26" data-dates="20 – 26 בדצמבר">
@@ -220,31 +243,31 @@
     </div>
 
     <div class="runs">
-      <article class="run">
-        <span class="num">01</span>
-        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">ראשון</span></div>
+      <article data-type="easy" class="run">
+        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">ראשון</span><span class="date">20</span></div>
+        <div class="pic" aria-hidden="true"><i class="" style="flex-grow:5.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="" style="flex-grow:5.00;height:28%"></i></div>
         <div class="lines">
-          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
-          <div class="l"><span class="k">עיקר האימון</span><span class="v"><b>6 &times; (45 שניות ריצה, 2 דקות הליכה)</b></span></div>
-          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
+          <div class="l" data-part="warm"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l" data-part="main"><span class="k">עיקר האימון</span><span class="v"><b>6 &times; (45 שניות ריצה, 2 דקות הליכה)</b></span></div>
+          <div class="l" data-part="cool"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
-      <article class="run">
-        <span class="num">02</span>
-        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">שלישי</span></div>
+      <article data-type="easy" class="run">
+        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">שלישי</span><span class="date">22</span></div>
+        <div class="pic" aria-hidden="true"><i class="" style="flex-grow:5.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="" style="flex-grow:5.00;height:28%"></i></div>
         <div class="lines">
-          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
-          <div class="l"><span class="k">עיקר האימון</span><span class="v"><b>9 &times; (45 שניות ריצה, 2 דקות הליכה)</b></span></div>
-          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
+          <div class="l" data-part="warm"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l" data-part="main"><span class="k">עיקר האימון</span><span class="v"><b>9 &times; (45 שניות ריצה, 2 דקות הליכה)</b></span></div>
+          <div class="l" data-part="cool"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
-      <article class="run">
-        <span class="num">03</span>
-        <div class="top"><span class="kind">ריצה ארוכה יותר</span><span class="day">חמישי</span></div>
+      <article data-type="long" class="run">
+        <div class="top"><span class="kind">ריצה ארוכה יותר</span><span class="day">חמישי</span><span class="date">24</span></div>
+        <div class="pic" aria-hidden="true"><i class="" style="flex-grow:5.00;height:28%"></i><i class="hard" style="flex-grow:3.00;height:66%"></i><i class="" style="flex-grow:1.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:0.75;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="" style="flex-grow:5.00;height:28%"></i></div>
         <div class="lines">
-          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
-          <div class="l"><span class="k">עיקר האימון</span><div class="seq"><div>3 דקות ריצה, דקה הליכה</div><div><b>5 &times; (45 שניות ריצה, 2 דקות הליכה)</b></div></div></div>
-          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
+          <div class="l" data-part="warm"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l" data-part="main"><span class="k">עיקר האימון</span><div class="seq"><div>3 דקות ריצה, דקה הליכה</div><div><b>5 &times; (45 שניות ריצה, 2 דקות הליכה)</b></div></div></div>
+          <div class="l" data-part="cool"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
     </div>
@@ -258,35 +281,36 @@
     </div>
 
     <div class="runs">
-      <article class="run">
-        <span class="num">01</span>
-        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">ראשון</span></div>
+      <article data-type="easy" class="run">
+        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">ראשון</span><span class="date">27</span></div>
+        <div class="pic" aria-hidden="true"><i class="" style="flex-grow:5.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="" style="flex-grow:5.00;height:28%"></i></div>
         <div class="lines">
-          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
-          <div class="l"><span class="k">עיקר האימון</span><span class="v"><b>7 &times; (דקה ריצה, 2 דקות הליכה)</b></span></div>
-          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
+          <div class="l" data-part="warm"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l" data-part="main"><span class="k">עיקר האימון</span><span class="v"><b>7 &times; (דקה ריצה, 2 דקות הליכה)</b></span></div>
+          <div class="l" data-part="cool"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
-      <article class="run">
-        <span class="num">02</span>
-        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">שלישי</span></div>
+      <article data-type="easy" class="run">
+        <div class="top"><span class="kind">ריצה / הליכה</span><span class="day">שלישי</span><span class="date">29</span></div>
+        <div class="pic" aria-hidden="true"><i class="" style="flex-grow:5.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="" style="flex-grow:5.00;height:28%"></i></div>
         <div class="lines">
-          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
-          <div class="l"><span class="k">עיקר האימון</span><span class="v"><b>10 &times; (דקה ריצה, 2 דקות הליכה)</b></span></div>
-          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
+          <div class="l" data-part="warm"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l" data-part="main"><span class="k">עיקר האימון</span><span class="v"><b>10 &times; (דקה ריצה, 2 דקות הליכה)</b></span></div>
+          <div class="l" data-part="cool"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
-      <article class="run">
-        <span class="num">03</span>
-        <div class="top"><span class="kind">ריצה ארוכה יותר</span><span class="day">חמישי</span></div>
+      <article data-type="long" class="run">
+        <div class="top"><span class="kind">ריצה ארוכה יותר</span><span class="day">חמישי</span><span class="date">31</span></div>
+        <div class="pic" aria-hidden="true"><i class="" style="flex-grow:5.00;height:28%"></i><i class="hard" style="flex-grow:5.00;height:66%"></i><i class="" style="flex-grow:1.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="hard" style="flex-grow:1.00;height:66%"></i><i class="" style="flex-grow:2.00;height:28%"></i><i class="" style="flex-grow:5.00;height:28%"></i></div>
         <div class="lines">
-          <div class="l"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
-          <div class="l"><span class="k">עיקר האימון</span><div class="seq"><div>5 דקות ריצה, דקה הליכה</div><div><b>5 &times; (דקה ריצה, 2 דקות הליכה)</b></div></div></div>
-          <div class="l"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
+          <div class="l" data-part="warm"><span class="k">חימום</span><span class="v">5 דקות הליכה מהירה</span></div>
+          <div class="l" data-part="main"><span class="k">עיקר האימון</span><div class="seq"><div>5 דקות ריצה, דקה הליכה</div><div><b>5 &times; (דקה ריצה, 2 דקות הליכה)</b></div></div></div>
+          <div class="l" data-part="cool"><span class="k">שחרור</span><span class="v">5 דקות הליכה</span></div>
         </div>
       </article>
     </div>
   </section>
+  <p class="goal"><span>מטרה 1: 5 ק״מ במרתון ירושלים, 19 במרץ</span><span>מטרה 2: 10 ק״מ</span></p>
 </div>
 <script>
 (function(){

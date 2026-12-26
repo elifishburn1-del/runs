@@ -1026,7 +1026,10 @@
 <script>window.CARD_TAPS = {url:'https://script.google.com/macros/s/AKfycbyX23YpV9e-BpIkw_CFyXIeNa6HENvbPgU1ajc3mminpVsT1g2SA69KFy5Nnr6dUiEr/exec', code:'dwna0q'};</script>
 <script>
 /* Done button. Needs window.CARD_TAPS = {url, code}. With no url the card shows no buttons.
-   - this week's and last week's runs get a button; a run Eli has already marked keeps Eli's mark
+   - this week's runs get a button; a run Eli has already marked keeps Eli's mark
+   - a past week keeps its buttons until every run in it is done, then they turn into a plain tick
+     (Eli, 26/12/2026: a missed run is often done the week after). The sheet refuses taps on a week
+     that started 28 days ago or more, so the buttons stop there too
    - every tap is kept on the phone first, then sent, and re-sent until the sheet confirms it */
 (function(){
   var T = window.CARD_TAPS;
@@ -1069,10 +1072,11 @@
   function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function setup(){
     var now = new Date(), today = iso(now),
-        weekAgo = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7));
+        oldest = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 27));
+    if (oldest < '2026-12-13') oldest = '2026-12-13';       // no buttons on weeks from before there were any
     [].forEach.call(document.querySelectorAll('.week'), function(w){
       var start = w.getAttribute('data-start');
-      if (start > today || w.getAttribute('data-end') < weekAgo) return;
+      if (start > today || start < oldest) return;
       [].forEach.call(w.querySelectorAll('.run'), function(run, n){
         var key = start + '/' + (n + 1);
         if (runs[key] || /\b(done|partial|missed)\b/.test(run.className)) return;
@@ -1085,6 +1089,29 @@
         run.querySelector('.top').appendChild(b);
         runs[key] = {run:run, b:b, label:day + ' \u00b7 ' + kind};
         draw(key);
+      });
+    });
+    tidy(Date.now());
+  }
+  // a past week with every run done: buttons become ticks. Only when the page opens or comes back,
+  // never under the finger, so a tap by mistake can still be undone
+  function tidy(before){
+    var today = iso(new Date());
+    [].forEach.call(document.querySelectorAll('.week'), function(w){
+      var start = w.getAttribute('data-start'), mine = [];
+      if (w.getAttribute('data-end') >= today) return;
+      [].forEach.call(w.querySelectorAll('.run'), function(run, n){
+        if (runs[start + '/' + (n + 1)]) mine.push(start + '/' + (n + 1));
+      });
+      var all = mine.every(function(key){ var s = state[key]; return s && s.on && s.sent && s.at <= before; });
+      mine.forEach(function(key){
+        var r = runs[key];
+        if (all && !r.note) {
+          r.note = document.createElement('p'); r.note.className = 'donenote'; r.note.textContent = '\u2713 ' + TXT.done;
+          r.run.appendChild(r.note);
+        }
+        r.b.style.display = all ? 'none' : '';
+        if (r.note) r.note.style.display = all ? '' : 'none';
       });
     });
   }
@@ -1141,6 +1168,7 @@
 
   // ---- ticks already in the sheet (another phone, or a browser that cleared its memory)
   function load(){
+    var began = Date.now();
     call(T.url + (T.url.indexOf('?') < 0 ? '?' : '&') + 'code=' + encodeURIComponent(T.code), {cache:'no-store'})
       .then(function(j){
         Object.keys(j.runs).forEach(function(key){
@@ -1150,7 +1178,7 @@
             delete failed[key]; draw(key);
           }
         });
-        keep();
+        keep(); tidy(began);
       }).catch(function(){});                                // the phone's own memory is already on screen
   }
   function wake(){ setup(); load(); sendAll(); }
